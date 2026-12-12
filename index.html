@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Công Việc & KPI — Trần Hoài Bảo</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="eyebrow">PHÒNG VĂN HÓA - XÃ HỘI PHƯỜNG ĐÔNG HÀ</div>
+        <h1>Dashboard Theo Dõi Công Việc &amp; KPI Cá Nhân</h1>
+        <p class="subtitle">Cán bộ: <strong>Trần Hoài Bảo</strong> · Nguồn: QLVB Quảng Trị &amp; Biểu 3 VTVL (`CX.CV.TTCDS`, `CX.CV.KHCN`)</p>
+      </div>
+      <div class="topbar-meta">
+        <div class="meta-pill">Cập nhật: <strong id="lastUpdated">--</strong></div>
+        <div class="meta-pill">Tự động quét: <strong>08:00 &amp; 16:00 hàng ngày</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <div class="container nav-inner">
+      <button class="tab-btn active" data-tab="tasks">Danh sách nhiệm vụ</button>
+      <button class="tab-btn" data-tab="overview">Thống kê &amp; Biểu đồ KPI</button>
+      <button class="tab-btn" data-tab="catalog">Danh mục 13 Mã KPI (Biểu 3)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <!-- Tab 1: Danh sách nhiệm vụ -->
+    <section id="tab-tasks" class="tab-panel active">
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Tìm theo số ký hiệu, trích yếu, chỉ đạo lãnh đạo, nhiệm vụ, đơn vị..." />
+        <select id="assignFilter">
+          <option value="">Tất cả phân công (171)</option>
+          <option value="Giao trực tiếp" selected>Giao trực tiếp cho tôi</option>
+          <option value="Gửi chung phòng">Gửi chung Phòng VH-XH</option>
+        </select>
+        <select id="kpiFilter"><option value="">Tất cả Mã KPI</option></select>
+        <select id="roleFilter">
+          <option value="">Tất cả Vai trò</option>
+          <option value="XLC">Xử lý chính (XLC)</option>
+          <option value="PH">Phối hợp (PH)</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">Tất cả Trạng thái</option>
+          <option value="Chưa xử lý">Chưa xử lý</option>
+          <option value="Đang xử lý">Đang xử lý</option>
+          <option value="Đã hoàn thành">Đã hoàn thành</option>
+        </select>
+        <button class="btn primary" id="exportCsvBtn">Xuất CSV</button>
+        <button class="btn secondary" id="exportJsonBtn">Tải JSON đã sửa</button>
+        <button class="btn ghost" id="resetEditsBtn">Đặt lại</button>
+      </div>
+
+      <div class="result-bar">
+        <span id="resultCount">Đang tải dữ liệu...</span>
+        <span class="hint">Chỉnh sửa trực tiếp Hạn xử lý, Trạng thái, Kết quả xử lý sẽ tự lưu trên trình duyệt của bạn.</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px">STT</th>
+              <th style="width:135px">Mã KPI &amp; VTVL</th>
+              <th style="width:155px">Văn bản &amp; Ngày đến</th>
+              <th style="width:280px">Trích yếu &amp; Chỉ đạo lãnh đạo</th>
+              <th style="width:240px">Nội dung nhiệm vụ cụ thể</th>
+              <th style="width:135px">Thời hạn xử lý</th>
+              <th style="width:135px">Trạng thái</th>
+              <th style="width:190px">Kết quả xử lý</th>
+              <th style="width:140px">Tệp đính kèm</th>
+            </tr>
+          </thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Thống kê & Biểu đồ KPI -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="panels-grid">
+        <div class="panel">
+          <h2>Phân bổ văn bản theo Mã KPI (Biểu 3)</h2>
+          <div id="kpiBreakdown"></div>
+        </div>
+        <div class="panel">
+          <h2>Tiến độ &amp; Cơ cấu vai trò xử lý</h2>
+          <div id="statusBreakdown"></div>
+          <h3 class="sub-heading">Nhiệm vụ giao trực tiếp có mốc hạn gần / cần ưu tiên</h3>
+          <div id="urgentList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Danh mục 13 Mã KPI chuẩn -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="panel">
+        <h2>Danh mục nhiệm vụ chuẩn theo Vị trí việc làm (Biểu 3)</h2>
+        <div class="table-wrap flat">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:105px">Mã KPI</th>
+                <th style="width:150px">VTVL áp dụng</th>
+                <th style="width:200px">Nhóm nhiệm vụ</th>
+                <th>Nội dung nhiệm vụ chuẩn</th>
+                <th style="width:240px">Sản phẩm đầu ra</th>
+                <th style="width:105px">Giờ chuẩn/HS</th>
+              </tr>
+            </thead>
+            <tbody id="catalogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Dự án Dashboard KPI cá nhân (GitHub Pages: <code>thbao84</code>) · Dữ liệu đồng bộ từ hệ thống QLVB Quảng Trị.
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

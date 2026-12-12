@@ -1,0 +1,133 @@
+{
+  "don_vi": "Phòng Văn hóa - Xã hội phường",
+  "cap_nhat_tu": "Biểu 3 - Thống kê thời gian thực hiện nhiệm vụ chuyên môn theo VTVL (năm 2026)",
+  "vtvl": [
+    {
+      "ma_vtvl": "CX.CV.TTCDS",
+      "ten_vtvl": "Chuyên viên về lĩnh vực phát thanh truyền hình; báo chí; thông tin cơ sở; thông tin đối ngoại; bưu chính; ứng dụng CNTT; giao dịch điện tử; chính quyền số; kinh tế số; xã hội số; chuyển đổi số"
+    },
+    {
+      "ma_vtvl": "CX.CV.KHCN",
+      "ten_vtvl": "Chuyên viên về lĩnh vực nghiên cứu khoa học; phát triển công nghệ; đổi mới sáng tạo; sở hữu trí tuệ; tiêu chuẩn đo lường chất lượng; ứng dụng bức xạ và đồng vị phóng xạ; an toàn bức xạ và hạt nhân"
+    }
+  ],
+  "danh_muc_kpi": [
+    {
+      "ma_kpi": "CXKH.002",
+      "nhom_nhiem_vu": "Nhóm 1: Hoạch định chiến lược, xây dựng thể chế",
+      "vtvl_ap_dung": ["CX.CV.TTCDS", "CX.CV.KHCN"],
+      "ten_nhiem_vu": "Dự thảo kế hoạch phát triển lĩnh vực; chương trình, đề án, dự án, biện pháp tổ chức thực hiện nhiệm vụ về lĩnh vực thuộc phạm vi chức năng quản lý của phòng",
+      "san_pham_dau_ra": "Kế hoạch; Văn bản chỉ đạo, hướng dẫn; Dữ liệu, sổ theo dõi; Văn bản xử lý; Báo cáo kết quả quản lý; Quyết định",
+      "gio_chuan_1_ho_so": 16.0,
+      "tu_khoa_goi_y": ["kế hoạch", "chương trình", "đề án", "dự án", "truyền thanh", "xuất bản phẩm", "KH&CN", "phát triển lĩnh vực", "biện pháp tổ chức"]
+    },
+    {
+      "ma_kpi": "CXVH.001",
+      "nhom_nhiem_vu": "Nhóm 1: Hoạch định chiến lược, xây dựng thể chế",
+      "vtvl_ap_dung": ["CX.CV.TTCDS"],
+      "ten_nhiem_vu": "Trình UBND cấp phường cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng; giấy phép sử dụng tần số và thiết bị vô tuyến",
+      "san_pham_dau_ra": "Hồ sơ thẩm định; Giấy phép/Giấy chứng nhận/Quyết định giải quyết; Hồ sơ lưu",
+      "gio_chuan_1_ho_so": 2.83,
+      "tu_khoa_goi_y": ["trò chơi điện tử", "internet công cộng", "giấy chứng nhận", "cấp phép", "gia hạn", "thu hồi", "tần số", "vô tuyến điện"]
+    },
+    {
+      "ma_kpi": "CXKH.009",
+      "nhom_nhiem_vu": "Nhóm 2: Quản trị, thẩm định, kiểm tra, giám sát và kiểm soát",
+      "vtvl_ap_dung": ["CX.CV.TTCDS"],
+      "ten_nhiem_vu": "Quản lý, kiểm tra và hướng dẫn các điểm phục vụ bưu chính, điểm cung cấp dịch vụ viễn thông, Internet trên địa bàn theo quy định của pháp luật",
+      "san_pham_dau_ra": "Kế hoạch, quyết định kiểm tra; Biên bản kiểm tra; Thông báo kết luận, báo cáo kết quả kiểm tra",
+      "gio_chuan_1_ho_so": 1.0,
+      "tu_khoa_goi_y": ["bưu chính", "viễn thông", "internet", "điểm phục vụ", "kiểm tra điểm", "tranh chấp viễn thông"]
+    },
+    {
+      "ma_kpi": "CXKH.012",
+      "nhom_nhiem_vu": "Nhóm 2: Quản trị, thẩm định, kiểm tra, giám sát và kiểm soát",
+      "vtvl_ap_dung": ["CX.CV.TTCDS", "CX.CV.KHCN"],
+      "ten_nhiem_vu": "Kiểm tra theo lĩnh vực được phân công phụ trách đối với tổ chức, cá nhân; tiếp công dân, giải quyết khiếu nại, tố cáo; phòng, chống tham nhũng, lãng phí, tiêu cực; cấp phép xuất bản/mạng xã hội/chuyển giao công nghệ",
+      "san_pham_dau_ra": "Hồ sơ thẩm định; Giấy phép/Giấy chứng nhận/Văn bản giải quyết; Hồ sơ theo dõi",
+      "gio_chuan_1_ho_so": 2.76,
+      "tu_khoa_goi_y": ["kiểm tra", "tiếp công dân", "khiếu nại", "tố cáo", "phòng chống tham nhũng", "xuất bản", "mạng xã hội", "sở hữu công nghiệp", "chuyển giao công nghệ"]
+    },
+    {
+      "ma_kpi": "CXVH.007",
+      "nhom_nhiem_vu": "Nhóm 2: Quản trị, thẩm định, kiểm tra, giám sát và kiểm soát",
+      "vtvl_ap_dung": ["CX.CV.TTCDS"],
+      "ten_nhiem_vu": "Kiểm tra hoạt động của đơn vị sự nghiệp công lập, thiết chế văn hóa, thể thao cơ sở, điểm vui chơi, photocopy, cơ sở in, phát hành và các tổ chức/cá nhân lĩnh vực VH-TT-DL",
+      "san_pham_dau_ra": "Phiếu tiếp nhận/Văn bản phản hồi; Hồ sơ thẩm định; Giấy phép/Văn bản giải quyết",
+      "gio_chuan_1_ho_so": 1.0,
+      "tu_khoa_goi_y": ["thiết chế văn hóa", "thể thao", "vui chơi", "photocopy", "cơ sở in", "phát hành", "báo chí nhập khẩu", "thư viện", "du lịch", "quảng cáo"]
+    },
+    {
+      "ma_kpi": "CXKH.007",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.TTCDS", "CX.CV.KHCN"],
+      "ten_nhiem_vu": "Hướng dẫn, quản lý, tổ chức triển khai nhiệm vụ khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số có sử dụng ngân sách nhà nước; ứng dụng CNTT, sáng kiến, cải tiến kỹ thuật",
+      "san_pham_dau_ra": "Văn bản chỉ đạo, hướng dẫn; Dữ liệu, sổ theo dõi; Dự toán, bảng kê, báo cáo quyết toán",
+      "gio_chuan_1_ho_so": 1.15,
+      "tu_khoa_goi_y": ["đầu tư ứng dụng CNTT", "ngân sách", "khoa học công nghệ", "đổi mới sáng tạo", "sáng kiến", "chuyển đổi số", "dự toán"]
+    },
+    {
+      "ma_kpi": "CXKH.014",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.TTCDS", "CX.CV.KHCN"],
+      "ten_nhiem_vu": "Xây dựng, duy trì hệ thống lưu trữ và cung cấp thông tin; thực hiện công tác thông tin, báo cáo định kỳ và đột xuất về tình hình, kết quả hoạt động",
+      "san_pham_dau_ra": "Báo cáo định kỳ (tháng, quý, 6 tháng, 9 tháng, năm), báo cáo đột xuất/chuyên đề; Hồ sơ thẩm định",
+      "gio_chuan_1_ho_so": 4.46,
+      "tu_khoa_goi_y": ["báo cáo định kỳ", "báo cáo đột xuất", "báo cáo tháng", "báo cáo quý", "báo cáo năm", "thống kê", "cung cấp thông tin", "lưu trữ"]
+    },
+    {
+      "ma_kpi": "CXKH.015",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.TTCDS", "CX.CV.KHCN"],
+      "ten_nhiem_vu": "Quản lý, vận hành hệ thống Điều hành thông minh cấp phường; tiếp nhận, xử lý văn bản đến/dự thảo văn bản đi trên hệ thống QLVB&ĐH; Tổ công nghệ số cộng đồng, chính quyền số, kinh tế số, xã hội số",
+      "san_pham_dau_ra": "Văn bản được xử lý; Kế hoạch, hoạt động Tổ công nghệ số cộng đồng; Báo cáo, hồ sơ lưu",
+      "gio_chuan_1_ho_so": 0.26,
+      "tu_khoa_goi_y": ["điều hành thông minh", "IOC", "văn bản đến", "tổ công nghệ số cộng đồng", "chính quyền số", "kinh tế số", "xã hội số", "QLVB"]
+    },
+    {
+      "ma_kpi": "CXKH.018",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.TTCDS", "CX.CV.KHCN"],
+      "ten_nhiem_vu": "Thực hiện các nhiệm vụ, quyền hạn khác theo phân công, phân cấp, ủy quyền (trả lời kiến nghị/phản ánh; dự họp, hội nghị, tập huấn; lập hồ sơ công việc, nộp lưu trữ)",
+      "san_pham_dau_ra": "Văn bản trả lời; Nội dung tiếp thu, báo cáo lại; Hồ sơ công việc",
+      "gio_chuan_1_ho_so": 7.19,
+      "tu_khoa_goi_y": ["giấy mời", "họp", "hội nghị", "tập huấn", "kiến nghị", "phản ánh", "nhiệm vụ khác", "phân công", "nộp lưu"]
+    },
+    {
+      "ma_kpi": "CXVH.003",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.TTCDS"],
+      "ten_nhiem_vu": "Tham mưu tiếp nhận hồ sơ thông báo thành lập, sáp nhập, giải thể thư viện; quản lý khai báo và hoạt động cơ sở dịch vụ photocopy",
+      "san_pham_dau_ra": "Văn bản chỉ đạo, hướng dẫn; Dữ liệu, sổ theo dõi; Văn bản xử lý, biên bản làm việc",
+      "gio_chuan_1_ho_so": 1.15,
+      "tu_khoa_goi_y": ["thư viện", "photocopy", "khai báo cơ sở", "thành lập thư viện"]
+    },
+    {
+      "ma_kpi": "CXVH.005",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.TTCDS"],
+      "ten_nhiem_vu": "Tham mưu tổ chức thực hiện chiến lược, chương trình, kế hoạch phát triển thông tin cơ sở và báo cáo thống kê; thông tin địa phương, lễ hội, mạng xã hội quy mô nhỏ",
+      "san_pham_dau_ra": "Văn bản chỉ đạo, hướng dẫn; Kế hoạch, dự toán; Báo cáo kết quả, hồ sơ quyết toán",
+      "gio_chuan_1_ho_so": 1.92,
+      "tu_khoa_goi_y": ["thông tin cơ sở", "truyền thanh cơ sở", "lễ hội", "tuyên truyền", "cổng thông tin", "bảng tin", "văn hóa", "gia đình"]
+    },
+    {
+      "ma_kpi": "CXKH.010",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.KHCN"],
+      "ten_nhiem_vu": "Tổ chức thực hiện các quy định của pháp luật về tiêu chuẩn, đo lường và chất lượng sản phẩm, hàng hóa trên địa bàn",
+      "san_pham_dau_ra": "Văn bản chỉ đạo, hướng dẫn; Kế hoạch, biên bản kiểm tra đo lường; Thông báo kết luận",
+      "gio_chuan_1_ho_so": 1.0,
+      "tu_khoa_goi_y": ["tiêu chuẩn", "đo lường", "chất lượng", "hàng hóa", "hàng đóng gói sẵn"]
+    },
+    {
+      "ma_kpi": "CXKH.011",
+      "nhom_nhiem_vu": "Nhóm 3: Thực thi chuyên môn, nghiệp vụ và vận hành",
+      "vtvl_ap_dung": ["CX.CV.KHCN"],
+      "ten_nhiem_vu": "Tổ chức thực hiện các quy định của pháp luật về sở hữu trí tuệ trên địa bàn; hỗ trợ đăng ký nhãn hiệu địa phương",
+      "san_pham_dau_ra": "Văn bản chỉ đạo, hướng dẫn; Sổ theo dõi; Hồ sơ hỗ trợ nhãn hiệu",
+      "gio_chuan_1_ho_so": 1.3,
+      "tu_khoa_goi_y": ["sở hữu trí tuệ", "nhãn hiệu", "chỉ dẫn địa lý", "tài sản trí tuệ"]
+    }
+  ]
+}
