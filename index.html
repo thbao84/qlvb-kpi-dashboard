@@ -11,36 +11,45 @@
     <div class="topbar-inner">
       <div>
         <div class="eyebrow">PHÒNG VĂN HÓA - XÃ HỘI PHƯỜNG ĐÔNG HÀ</div>
-        <h1>Dashboard Theo Dõi Công Việc &amp; KPI Cá Nhân</h1>
-        <p class="subtitle">Cán bộ: <strong>Trần Hoài Bảo</strong> · Nguồn: QLVB Quảng Trị &amp; Biểu 3 VTVL (`CX.CV.TTCDS`, `CX.CV.KHCN`)</p>
+        <h1>Dashboard Theo Dõi Công Việc &amp; Đánh Giá KPI Cá Nhân</h1>
+        <p class="subtitle">Cán bộ: <strong>Trần Hoài Bảo</strong> · Nguồn: QLVB Quảng Trị &amp; Biểu 3 VTVL (<code>CX.CV.TTCDS</code>, <code>CX.CV.KHCN</code>)</p>
       </div>
       <div class="topbar-meta">
         <div class="meta-pill">Cập nhật: <strong id="lastUpdated">--</strong></div>
-        <div class="meta-pill">Tự động quét: <strong>08:00 &amp; 16:00 hàng ngày</strong></div>
+        <div class="meta-pill">Đồng bộ tự động: <strong>08:00 &amp; 16:00 hàng ngày</strong></div>
       </div>
     </div>
   </header>
 
   <nav class="nav-tabs">
     <div class="container nav-inner">
-      <button class="tab-btn active" data-tab="tasks">Danh sách nhiệm vụ</button>
-      <button class="tab-btn" data-tab="overview">Thống kê &amp; Biểu đồ KPI</button>
-      <button class="tab-btn" data-tab="catalog">Danh mục 13 Mã KPI (Biểu 3)</button>
+      <button class="tab-btn active" data-tab="tasks">Danh sách nhiệm vụ &amp; Hạn xử lý</button>
+      <button class="tab-btn" data-tab="kpi-report">Tổng hợp đánh giá KPI (Ngày / Tháng / Quý / Năm)</button>
     </div>
   </nav>
 
   <main class="container">
-    <!-- KPI Summary Cards -->
+    <!-- Thẻ thống kê nhanh -->
     <section class="stats-grid" id="statsGrid"></section>
+
+    <!-- Banner cảnh báo các văn bản còn <= 3 ngày hoặc quá hạn -->
+    <section class="alert-banner" id="alertBanner" style="display:none"></section>
 
     <!-- Tab 1: Danh sách nhiệm vụ -->
     <section id="tab-tasks" class="tab-panel active">
       <div class="toolbar">
-        <input type="text" id="searchInput" placeholder="Tìm theo số ký hiệu, trích yếu, chỉ đạo lãnh đạo, nhiệm vụ, đơn vị..." />
+        <input type="text" id="searchInput" placeholder="Tìm theo số ký hiệu, trích yếu, chỉ đạo lãnh đạo, nhiệm vụ, hạn..." />
         <select id="assignFilter">
-          <option value="">Tất cả phân công (171)</option>
+          <option value="">Tất cả phân công</option>
           <option value="Giao trực tiếp" selected>Giao trực tiếp cho tôi</option>
           <option value="Gửi chung phòng">Gửi chung Phòng VH-XH</option>
+        </select>
+        <select id="deadlineFilter">
+          <option value="">Tất cả thời hạn</option>
+          <option value="urgent">Cảnh báo (Quá hạn &amp; ≤ 3 ngày)</option>
+          <option value="overdue">Đã quá hạn</option>
+          <option value="soon3">Còn ≤ 3 ngày</option>
+          <option value="safe">Còn &gt; 3 ngày</option>
         </select>
         <select id="kpiFilter"><option value="">Tất cả Mã KPI</option></select>
         <select id="roleFilter">
@@ -61,22 +70,22 @@
 
       <div class="result-bar">
         <span id="resultCount">Đang tải dữ liệu...</span>
-        <span class="hint">Chỉnh sửa trực tiếp Hạn xử lý, Trạng thái, Kết quả xử lý sẽ tự lưu trên trình duyệt của bạn.</span>
+        <span class="hint">Khi chuyển trạng thái sang <strong>Đã hoàn thành</strong>, hệ thống tự ghi nhận ngày hoàn thành để tính KPI Ngày/Tháng/Quý/Năm.</span>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:44px">STT</th>
-              <th style="width:135px">Mã KPI &amp; VTVL</th>
-              <th style="width:155px">Văn bản &amp; Ngày đến</th>
-              <th style="width:280px">Trích yếu &amp; Chỉ đạo lãnh đạo</th>
-              <th style="width:240px">Nội dung nhiệm vụ cụ thể</th>
-              <th style="width:135px">Thời hạn xử lý</th>
-              <th style="width:135px">Trạng thái</th>
-              <th style="width:190px">Kết quả xử lý</th>
-              <th style="width:140px">Tệp đính kèm</th>
+              <th style="width:42px">STT</th>
+              <th style="width:125px">Mã KPI &amp; Định mức</th>
+              <th style="width:150px">Văn bản &amp; Ngày đến</th>
+              <th style="width:270px">Trích yếu &amp; Chỉ đạo lãnh đạo</th>
+              <th style="width:230px">Nội dung nhiệm vụ cụ thể</th>
+              <th style="width:165px">Thời hạn &amp; Cảnh báo</th>
+              <th style="width:140px">Trạng thái &amp; Ngày xong</th>
+              <th style="width:185px">Kết quả xử lý</th>
+              <th style="width:130px">Tệp đính kèm</th>
             </tr>
           </thead>
           <tbody id="taskBody"></tbody>
@@ -84,47 +93,57 @@
       </div>
     </section>
 
-    <!-- Tab 2: Thống kê & Biểu đồ KPI -->
-    <section id="tab-overview" class="tab-panel">
-      <div class="panels-grid">
-        <div class="panel">
-          <h2>Phân bổ văn bản theo Mã KPI (Biểu 3)</h2>
-          <div id="kpiBreakdown"></div>
-        </div>
-        <div class="panel">
-          <h2>Tiến độ &amp; Cơ cấu vai trò xử lý</h2>
-          <div id="statusBreakdown"></div>
-          <h3 class="sub-heading">Nhiệm vụ giao trực tiếp có mốc hạn gần / cần ưu tiên</h3>
-          <div id="urgentList"></div>
-        </div>
-      </div>
-    </section>
+    <!-- Tab 2: Biểu tổng hợp đánh giá KPI theo Ngày / Tháng / Quý / Năm -->
+    <section id="tab-kpi-report" class="tab-panel">
+      <div class="period-cards" id="periodCards"></div>
 
-    <!-- Tab 3: Danh mục 13 Mã KPI chuẩn -->
-    <section id="tab-catalog" class="tab-panel">
-      <div class="panel">
-        <h2>Danh mục nhiệm vụ chuẩn theo Vị trí việc làm (Biểu 3)</h2>
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-head-row">
+          <h2>Biểu tổng hợp kết quả thực hiện KPI</h2>
+          <div class="period-controls">
+            <select id="periodType">
+              <option value="day">Theo Ngày (Hôm nay)</option>
+              <option value="month" selected>Theo Tháng</option>
+              <option value="quarter">Theo Quý</option>
+              <option value="year">Theo Năm (2026)</option>
+            </select>
+            <select id="periodValue"></select>
+            <select id="reportScope">
+              <option value="direct" selected>Chỉ tính việc Giao trực tiếp</option>
+              <option value="all">Tính tất cả (gồm Chung phòng)</option>
+            </select>
+          </div>
+        </div>
+
         <div class="table-wrap flat">
           <table>
             <thead>
               <tr>
                 <th style="width:105px">Mã KPI</th>
-                <th style="width:150px">VTVL áp dụng</th>
-                <th style="width:200px">Nhóm nhiệm vụ</th>
-                <th>Nội dung nhiệm vụ chuẩn</th>
-                <th style="width:240px">Sản phẩm đầu ra</th>
-                <th style="width:105px">Giờ chuẩn/HS</th>
+                <th>Nhiệm vụ chuyên môn theo Biểu 3</th>
+                <th style="width:105px">Tổng giao</th>
+                <th style="width:110px">Hoàn thành</th>
+                <th style="width:100px">Đang xử lý</th>
+                <th style="width:125px">Chưa xong / Quá hạn</th>
+                <th style="width:120px">Tỷ lệ HT (%)</th>
+                <th style="width:135px">Giờ chuẩn đạt</th>
               </tr>
             </thead>
-            <tbody id="catalogBody"></tbody>
+            <tbody id="kpiSummaryBody"></tbody>
+            <tfoot id="kpiSummaryFoot"></tfoot>
           </table>
         </div>
+      </div>
+
+      <div class="panel">
+        <h2>Biểu đồ tỷ lệ &amp; khối lượng giờ chuẩn theo Mã KPI (kỳ đang chọn)</h2>
+        <div id="kpiBreakdown"></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    Dự án Dashboard KPI cá nhân (GitHub Pages: <code>thbao84</code>) · Dữ liệu đồng bộ từ hệ thống QLVB Quảng Trị.
+    Dashboard KPI cá nhân (GitHub Pages: <code>thbao84</code>) · Đồng bộ dữ liệu QLVB Quảng Trị.
   </footer>
 
   <script src="assets/app.js"></script>
