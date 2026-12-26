@@ -1,15 +1,12 @@
-# Dashboard Theo Dõi Công Việc & KPI Cá Nhân (QLVB Quảng Trị)
+# Bàn Điều Hành Công Việc & KPI Cá Nhân (QLVB Quảng Trị)
 
-Dự án bảng điều khiển theo dõi công việc hàng ngày cho **Trần Hoài Bảo** — Chuyên viên Phòng Văn hóa - Xã hội phường Đông Hà.
+Dashboard theo dõi công việc hàng ngày cho **Trần Hoài Bảo** — Phòng Văn hóa - Xã hội, phường Đông Hà.
 
-## Tính năng chính
-- Tổng hợp **171 văn bản đến chờ xử lý** từ hệ thống QLVB Quảng Trị (`65` văn bản giao trực tiếp, `106` văn bản chuyển chung phòng).
-- Gán tự động **13 mã KPI chuẩn** theo Biểu 3 Vị trí việc làm (`CX.CV.TTCDS` và `CX.CV.KHCN`).
-- Hiển thị rõ **chỉ đạo của lãnh đạo**, **nội dung nhiệm vụ cụ thể**, **thời hạn xử lý** và **định mức giờ chuẩn**.
-- Lọc nhanh theo phân công, mã KPI, vai trò (`XLC`/`PH`), trạng thái, tìm kiếm từ khóa và cho phép chỉnh sửa trực tiếp trạng thái/kết quả trên trình duyệt hoặc xuất file CSV/JSON.
+## Cách mở nhanh hàng ngày
+- Nhấp đúp tệp `Mo_Dashboard_QLVB.bat` hoặc mở trực tiếp `index.html` trên trình duyệt (chạy được cả **offline** không cần bật máy chủ nhờ `data/bundle.js`).
 
-## Cấu trúc dự án
-- `index.html`: Giao diện chính gồm 3 tab (*Danh sách nhiệm vụ*, *Thống kê & Biểu đồ KPI*, *Danh mục 13 Mã KPI*).
-- `assets/styles.css` & `assets/app.js`: Giao diện và logic xử lý dữ liệu, lọc, thống kê.
-- `data/tasks.json`: Dữ liệu danh sách nhiệm vụ được trích xuất từ QLVB.
-- `data/kpi-catalog.json`: Danh mục 13 mã KPI chuẩn từ Biểu 3.
+## Các khu vực chức năng
+1. **Tổng quan hôm nay**: Hàng đợi ưu tiên xử lý (*Sắp đến hạn ≤ 7 ngày*, *Quá hạn cần rà soát*, *Đang xử lý*, *Mới nhận*), vòng tiến độ tháng, phân bổ KPI và sổ ghi chú nhanh đầu ngày.
+2. **Danh sách văn bản**: Tìm kiếm tức thì, lọc đa chiều, xem dạng **Bảng gọn** hoặc **Bảng Kanban 3 cột**, bấm từng dòng mở **Ngăn kéo chi tiết** để xem bút phê lãnh đạo, cập nhật trạng thái/kết quả, sao chép đường dẫn thư mục Google Drive và **+ Thêm đầu việc phát sinh**.
+3. **Báo cáo & Giờ chuẩn KPI**: Tổng hợp theo Ngày / Tháng / Quý / Năm, xuất Excel (CSV), sao lưu/khôi phục JSON và in PDF sạch đẹp.
+4. **Danh mục 13 Mã KPI (Biểu 3)**: Tra cứu định mức giờ chuẩn và bấm lọc nhanh theo từng mã KPI.
